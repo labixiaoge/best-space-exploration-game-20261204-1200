@@ -3,7 +3,7 @@
 // writes /output/dossier.json with the vendored make.fun library.
 // Node 22, standard library only; no network, no timestamps in output,
 // so two runs produce byte-identical trees.
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -36,7 +36,12 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  const shots = existsSync(join(out, 'screenshots'))
+    ? readdirSync(join(out, 'screenshots')).filter((f) => !f.startsWith('.'))
+    : [];
+  console.log(`stardust-voyage: game/ + ${shots.length} screenshot(s) + dossier.json (${dossier.length} bytes) -> ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`dossier refused: ${err.message} (limit: ${err.limit ?? 'none'})`);
