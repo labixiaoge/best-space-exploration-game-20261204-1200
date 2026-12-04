@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星尘远航 · Stardust Voyage — 9 颗行星 · 3 环星图 · 72 小时远征</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05070f; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #dbe6f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  #game {
+    width: min(1280px, 100vw);
+    height: auto;
+    display: block;
+    background: #070b1a;
+    cursor: pointer;
+  }
+  .help {
+    width: min(1280px, 100vw);
+    box-sizing: border-box;
+    padding: 10px 18px 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8fa3c8;
+  }
+  .help b { color: #ffd76a; }
+  .help .nums { color: #e8eefc; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="480"></canvas>
+<div class="help">
+  <span class="nums">9 颗行星 · 3 环星图 · 3 种资源（燃料 / 星尘 / 遗迹碎片）· 12 处可扫描异常 · 3 块遗迹碎片 · 1 次 72 小时远征</span><br>
+  <b>玩法：</b>鼠标点选行星查看燃料价，再点一次确认出发；入轨后按 <b>空格</b> 扫描，点选发光的异常点登陆采样；
+  采样针停在金色区为完美采样。方向键可在飞行中微调漂移。<b>Z</b> 待命 1 小时（等风暴过去），<b>P</b> 暂停，<b>M</b> 静音。
+  集满 9 星日志与 3 块碎片即完成远征。燃料耗尽时归雁站会派拖船救援（-4 小时）。
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

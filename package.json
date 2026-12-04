@@ -1,0 +1,1 @@
+{"description":"Stardust Voyage — a 9-planet space exploration game for make.fun","license":"MIT","name":"stardust-voyage","scripts":{"dossier":"node main.ts","start":"node serve.mjs"},"type":"module","version":"1.0.0"}
